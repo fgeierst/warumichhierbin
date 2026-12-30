@@ -324,7 +324,7 @@ body {
 
 .entry-content > * {
   grid-column: 2 / -2;
-  padding: 1em 1em 0 1em;
+  padding: 1em 1rem 0;
 }
 
 /* ---------  lead  */
@@ -581,6 +581,12 @@ ul.credits strong {
 .entry-title {
   line-height: 1.2;
   margin-block: 0.5em;
+  padding-block-start: 0;
+}
+
+.home-link {
+  display: inline-block;
+  padding-block: 0.25em;
 }
 
 .entry-content > .videoplayer--fullwidth {

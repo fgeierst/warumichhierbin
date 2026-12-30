@@ -15,12 +15,12 @@
   {% endif %}
 </head>
 <body class="wrapper">
-  {% if not alternateUrl %}
-  <header>
-    <a href="/" rel="home">Warum ich hier bin</a>
-  </header>
-  {% endif %}
   <main class="entry-content">
+    {% if not alternateUrl %}
+    <header>
+      <a class="home-link" href="/" rel="home"><span aria-hidden="true">←</span> Warum ich hier bin</a>
+    </header>
+    {% endif %}
     <h1 class="entry-title{% if trailerLabel %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
     {% if trailerLabel %}
     <div class="videoplayer--fullwidth">
