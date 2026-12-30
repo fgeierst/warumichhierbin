@@ -596,31 +596,19 @@ ul.credits strong {
   margin-block: 0.5em;
 }
 
-.entry-content > .trailer {
+.entry-content > .videoplayer--fullwidth {
   grid-column: 1 / -1;
-  margin: 0;
-  padding: 1.5em 1em;
-  text-align: center;
+  padding: 0;
   background: var(--color-primary);
 }
 
-.trailer iframe {
+.videoplayer--fullwidth iframe {
   display: block;
   width: 100%;
-  max-width: 1200px;
   height: auto;
   aspect-ratio: 16 / 9;
-  margin-inline: auto;
   border: 0;
   background: #111;
-}
-
-.trailer figcaption {
-  margin-top: 0.5em;
-}
-
-.trailer a {
-  border-bottom-color: currentColor;
 }
 
 .wp-block-button__link {

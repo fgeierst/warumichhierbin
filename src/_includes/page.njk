@@ -16,12 +16,11 @@
     {% if alternateUrl %}<a class="language-link" href="{{ alternateUrl }}" lang="{{ alternateLang }}" hreflang="{{ alternateLang }}">{{ alternateLabel }}</a>{% endif %}
   </header>
   <main class="entry-content">
-    <h1 class="entry-title">{{ title | escape }}</h1>
-    {% if trailerTitle %}
-    <figure class="trailer">
-      <iframe src="https://www.youtube-nocookie.com/embed/QzgIOfdpLUA" title="{{ trailerTitle | escape }}" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <figcaption><a href="https://www.youtube.com/watch?v=QzgIOfdpLUA">{{ trailerLink }}</a></figcaption>
-    </figure>
+    <h1 class="entry-title{% if videoTitle %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
+    {% if videoTitle %}
+    <div class="videoplayer--fullwidth">
+      <iframe src="https://player.vimeo.com/video/353196677?color=ffffff&amp;title=0&amp;byline=0&amp;portrait=0" title="{{ videoTitle | escape }}" width="1280" height="720" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
     {% endif %}
     {{ content | safe }}
   </main>
