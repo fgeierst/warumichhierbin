@@ -574,19 +574,6 @@ ul.credits strong {
   }
 }
 
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1em;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: 1em 1em 0;
-}
-
-.language-link {
-  margin-inline-start: auto;
-}
-
 .entry-content {
   overflow-wrap: anywhere;
 }
@@ -638,17 +625,5 @@ ul.credits strong {
 }
 
 #sidebar {
-  color: #111;
   margin-top: 2em;
-}
-
-#sidebar nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1em;
-}
-
-#sidebar a {
-  border-bottom-color: currentColor;
 }

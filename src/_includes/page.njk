@@ -11,10 +11,11 @@
   {% endif %}
 </head>
 <body class="wrapper">
-  <header class="site-header">
-    {% if page.url != "/" %}<a href="/" lang="de">Warum ich hier bin</a>{% endif %}
-    {% if alternateUrl %}<a class="language-link" href="{{ alternateUrl }}" lang="{{ alternateLang }}" hreflang="{{ alternateLang }}">{{ alternateLabel }}</a>{% endif %}
+  {% if not alternateUrl %}
+  <header>
+    <a href="/" rel="home">Warum ich hier bin</a>
   </header>
+  {% endif %}
   <main class="entry-content">
     <h1 class="entry-title{% if videoTitle %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
     {% if videoTitle %}
@@ -25,10 +26,17 @@
     {{ content | safe }}
   </main>
   <footer id="sidebar">
-    <nav aria-label="{% if lang == 'en' %}Legal information{% else %}Rechtliche Informationen{% endif %}">
-      <a href="/impressum/" lang="de"{% if page.url == '/impressum/' %} aria-current="page"{% endif %}>Impressum</a>
-      <a href="/datenschutz/" lang="de" rel="privacy-policy"{% if page.url == '/datenschutz/' %} aria-current="page"{% endif %}>Datenschutz</a>
-    </nav>
+    <div>
+      <nav aria-label="{% if lang == 'en' %}Footer navigation{% else %}Fußnavigation{% endif %}">
+        <ul>
+          <li><a href="/impressum/" lang="de"{% if page.url == '/impressum/' %} aria-current="page"{% endif %}>Impressum</a></li>
+          <li><a href="/datenschutz/" lang="de"{% if lang == 'de' %} rel="privacy-policy"{% endif %}{% if page.url == '/datenschutz/' %} aria-current="page"{% endif %}>Datenschutz</a></li>
+          {% if alternateUrl %}
+          <li><a href="{{ alternateUrl }}" lang="{{ alternateLang }}" hreflang="{{ alternateLang }}">{{ alternateLabel }}</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
