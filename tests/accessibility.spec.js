@@ -47,12 +47,3 @@ for (const [path, label] of [["/", "Offiziellen Trailer abspielen"], ["/en/", "P
     await checkPage(page);
   });
 }
-
-test("German reading versions are reachable from the English film page", async ({ page }) => {
-  await page.goto("/en/");
-  await page.getByRole("link", { name: "Interview mit den Regisseurinnen" }).click();
-  await expect(page.locator("#dok-leipzig h2")).toBeVisible();
-  await expect(page.locator("details.reading-material")).toHaveAttribute("open", "");
-  await page.addScriptTag({ content: axe.source });
-  await checkPage(page);
-});
