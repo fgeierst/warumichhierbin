@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title | escape }}{% if title != "Warum ich hier bin" %} | Warum ich hier bin{% endif %}</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  {% if trailerLabel %}
+  <link rel="stylesheet" href="/assets/lite-yt-embed.css">
+  <script src="/assets/lite-yt-embed.js" defer></script>
+  {% endif %}
   <link rel="stylesheet" href="/assets/style.css">
   {% if alternateUrl %}
   <link rel="alternate" hreflang="{{ alternateLang }}" href="{{ alternateUrl }}">
@@ -17,10 +21,12 @@
   </header>
   {% endif %}
   <main class="entry-content">
-    <h1 class="entry-title{% if videoTitle %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
-    {% if videoTitle %}
+    <h1 class="entry-title{% if trailerLabel %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
+    {% if trailerLabel %}
     <div class="videoplayer--fullwidth">
-      <iframe src="https://player.vimeo.com/video/353196677?color=ffffff&amp;title=0&amp;byline=0&amp;portrait=0" title="{{ videoTitle | escape }}" width="1280" height="720" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <lite-youtube videoid="QzgIOfdpLUA" playlabel="{{ trailerLabel | escape }}" style="background-image: url('/assets/images/vimeo-cover.webp')">
+        <a class="lyt-playbtn" href="https://www.youtube.com/watch?v=QzgIOfdpLUA"><span class="lyt-visually-hidden">{{ trailerLabel | escape }}</span></a>
+      </lite-youtube>
     </div>
     {% endif %}
     {{ content | safe }}

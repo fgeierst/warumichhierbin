@@ -9,7 +9,8 @@ npm run build   # output in _site/
 ```
 
 Deploy `_site/` at the root of a static host. Eleventy builds from local files;
-the published pages use local fonts, CSS and images and ship no site JavaScript.
+the published pages use local fonts, CSS and images. Only the film pages load
+the Lite YouTube Embed script, served locally.
 
 | Page | Source file | Wayback capture |
 | --- | --- | --- |
@@ -22,9 +23,9 @@ The shared layout is `src/_includes/page.njk`. `src/assets/style.css` adapts the
 original WordPress theme. The images are shared by both languages, with smaller
 WebP versions of the wide film stills. Recovered PDFs keep their original URLs.
 
-Both film pages use the original full-width Vimeo embed from the archived site.
-Vimeo currently reports the video as private and redirects the film’s On Demand
-page to an ended listing. The site cannot restore Vimeo playback or purchases.
+Both film pages show the distributor’s official YouTube trailer using Lite YouTube
+Embed. The full-width cover is a local WebP made from the image referenced by the
+[archived Vimeo player](https://web.archive.org/web/20240906150030id_/https://player.vimeo.com/video/353196677?color=ffffff&title=0&byline=0&portrait=0).
 The original school-material download was incomplete or unavailable, so
 both pages link to the booklet from Methode Film. The Publik-Forum JPG had no
 available capture; its citation is preserved. The privacy notice is the archived

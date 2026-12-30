@@ -589,13 +589,12 @@ ul.credits strong {
   background: var(--color-primary);
 }
 
-.videoplayer--fullwidth iframe {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  background: #111;
+.videoplayer--fullwidth lite-youtube {
+  max-width: none;
+}
+
+.videoplayer--fullwidth lite-youtube::before {
+  content: none;
 }
 
 .wp-block-button__link {
