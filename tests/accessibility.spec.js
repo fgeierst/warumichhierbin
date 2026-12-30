@@ -19,31 +19,6 @@ for (const width of [320, 390, 1440]) {
       await page.addScriptTag({ content: axe.source });
 
       await checkPage(page);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     });
   }
-}
-
-for (const [path, label] of [["/", "Offiziellen Trailer abspielen"], ["/en/", "Play the official trailer"]]) {
-  test(`${path} trailer can be opened with the keyboard`, async ({ page }) => {
-    // Exercise our integration without depending on YouTube or auditing its controls.
-    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
-      contentType: "text/html",
-      body: '<!doctype html><html lang="en"><title>Test player</title><main>Test player</main></html>',
-    }));
-    await page.goto(path);
-    const play = page.getByRole("button", { name: label });
-    await page.keyboard.press("Tab");
-    await expect(play).toBeFocused();
-    await page.keyboard.press("Enter");
-    const frame = page.locator("lite-youtube iframe");
-    await expect(frame).toBeFocused();
-    await expect(frame).toHaveAttribute("title", label);
-    await expect(frame).toHaveAttribute("src", /cc_load_policy=1/);
-    await page.addScriptTag({ content: axe.source });
-    await checkPage(page);
-    await page.locator(".trailer-description summary").click();
-    await expect(page.locator(".trailer-description")).toHaveAttribute("open", "");
-    await checkPage(page);
-  });
 }

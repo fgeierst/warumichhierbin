@@ -5,6 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title | escape }}{% if title != "Warum ich hier bin" %} | Warum ich hier bin{% endif %}</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{% set regularFont = '/assets/fonts/red-hat-text-400.woff2' %}
+{% set boldFont = '/assets/fonts/red-hat-text-700.woff2' %}
+{% if trailerLabel %}
+{% set smallCover = '/assets/images/vimeo-cover-640.webp' %}
+{% set largeCover = '/assets/images/vimeo-cover.webp' %}
+  <link rel="preload" as="image" href="{{ smallCover }}" media="(width <= 640px)" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ largeCover }}" media="(width > 640px)" fetchpriority="high">
+{% endif %}
+  <link rel="preload" as="font" type="font/woff2" href="{{ regularFont }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ boldFont }}" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Red Hat Text";
+      src: url("{{ regularFont | htmlBaseUrl }}") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Red Hat Text";
+      src: url("{{ boldFont | htmlBaseUrl }}") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+{% if trailerLabel %}
+    lite-youtube {
+      --trailer-cover: url("{{ largeCover | htmlBaseUrl }}");
+    }
+
+    @media (width <= 640px) {
+      lite-youtube {
+        --trailer-cover: url("{{ smallCover | htmlBaseUrl }}");
+      }
+    }
+{% endif %}
+  </style>
   {% if trailerLabel %}
   <link rel="stylesheet" href="/assets/lite-yt-embed.css">
   <script src="/assets/lite-yt-embed.js" defer></script>
@@ -24,7 +60,7 @@
     <h1 class="entry-title{% if trailerLabel %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
     {% if trailerLabel %}
     <div class="videoplayer--fullwidth">
-      <lite-youtube videoid="QzgIOfdpLUA" params="cc_load_policy=1&amp;cc_lang_pref=de&amp;hl={{ lang }}" playlabel="{{ trailerLabel | escape }}" style="background-image: url('{{ '/assets/images/vimeo-cover.webp' | htmlBaseUrl }}')">
+      <lite-youtube videoid="QzgIOfdpLUA" params="cc_load_policy=1&amp;cc_lang_pref=de&amp;hl={{ lang }}" playlabel="{{ trailerLabel | escape }}" style="background-image: var(--trailer-cover)">
         <a class="lyt-playbtn" href="https://www.youtube.com/watch?v=QzgIOfdpLUA"><span class="lyt-visually-hidden">{{ trailerLabel | escape }}</span></a>
       </lite-youtube>
     </div>
