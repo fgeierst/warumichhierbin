@@ -8,6 +8,15 @@ npm start       # local preview at http://localhost:8080
 npm run build   # output in _site/
 ```
 
+## Accessibility checks
+
+After `npm ci`, run `npx playwright install chromium` once, then run
+`npm run test:a11y` after changes. The command builds and serves the site and
+runs axe-core on all four pages at 320, 390, and 1440 px. It also checks keyboard
+activation of the trailer and the HTML reading versions of the archived PDFs.
+The test uses a substitute for the YouTube iframe; it does not certify the live
+player, automatic captions, or externally hosted downloads.
+
 Deploy `_site/` at the root of a static host. Eleventy builds from local files;
 the published pages use local fonts, CSS and images. Only the film pages load
 the Lite YouTube Embed script, served locally.

@@ -4,10 +4,13 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve"
+    "start": "eleventy --serve",
+    "test:a11y": "npm run build && playwright test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0",
+    "@playwright/test": "^1.66.1",
+    "axe-core": "^4.14.1",
     "lite-youtube-embed": "0.3.5"
   }
 }

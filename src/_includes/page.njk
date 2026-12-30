@@ -15,7 +15,7 @@
   {% endif %}
 </head>
 <body class="wrapper">
-  {% if not alternateUrl %}
+  {% if not trailerLabel %}
   <header class="page-header">
     <a href="/" rel="home"><span aria-hidden="true">←</span> Warum ich hier bin</a>
   </header>
@@ -24,7 +24,7 @@
     <h1 class="entry-title{% if trailerLabel %} screen-reader-text{% endif %}">{{ title | escape }}</h1>
     {% if trailerLabel %}
     <div class="videoplayer--fullwidth">
-      <lite-youtube videoid="QzgIOfdpLUA" playlabel="{{ trailerLabel | escape }}" style="background-image: url('/assets/images/vimeo-cover.webp')">
+      <lite-youtube videoid="QzgIOfdpLUA" params="cc_load_policy=1&amp;cc_lang_pref=de&amp;hl={{ lang }}" playlabel="{{ trailerLabel | escape }}" style="background-image: url('/assets/images/vimeo-cover.webp')">
         <a class="lyt-playbtn" href="https://www.youtube.com/watch?v=QzgIOfdpLUA"><span class="lyt-visually-hidden">{{ trailerLabel | escape }}</span></a>
       </lite-youtube>
     </div>
