@@ -17,6 +17,12 @@
   </header>
   <main class="entry-content">
     <h1 class="entry-title">{{ title | escape }}</h1>
+    {% if trailerTitle %}
+    <figure class="trailer">
+      <iframe src="https://www.youtube-nocookie.com/embed/QzgIOfdpLUA" title="{{ trailerTitle | escape }}" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <figcaption><a href="https://www.youtube.com/watch?v=QzgIOfdpLUA">{{ trailerLink }}</a></figcaption>
+    </figure>
+    {% endif %}
     {{ content | safe }}
   </main>
   <footer id="sidebar">

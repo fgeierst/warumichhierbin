@@ -9,7 +9,7 @@ npm run build   # output in _site/
 ```
 
 Deploy `_site/` at the root of a static host. Eleventy builds from local files;
-the published pages use local fonts, CSS and images and ship no JavaScript.
+the published pages use local fonts, CSS and images and ship no site JavaScript.
 
 | Page | Source file | Wayback capture |
 | --- | --- | --- |
@@ -22,8 +22,9 @@ The shared layout is `src/_includes/page.njk`. `src/assets/style.css` adapts the
 original WordPress theme. The images are shared by both languages, with smaller
 WebP versions of the wide film stills. Recovered PDFs keep their original URLs.
 
-The original Vimeo embed is private; both pages link to the distributor’s public
-trailer. The original school-material download was incomplete or unavailable, so
+The original Vimeo embed is private; both film pages embed the distributor’s
+public trailer through YouTube’s privacy-enhanced player, with a direct link
+below it. The original school-material download was incomplete or unavailable, so
 both pages link to the booklet from Methode Film. The Publik-Forum JPG had no
 available capture; its citation is preserved. The privacy notice is the archived
 text and still describes the old WordPress site; review it against the deployed
