@@ -613,8 +613,7 @@ ul.credits strong {
   text-align: center;
 }
 
-.entry-content > .has-background {
-  margin-inline: 1em;
+.entry-content .has-background {
   padding: 1em;
   background: var(--color-secondary);
 }
