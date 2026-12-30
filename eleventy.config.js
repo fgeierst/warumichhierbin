@@ -1,4 +1,7 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
 export default function (config) {
+  config.addPlugin(HtmlBasePlugin);
   config.addPassthroughCopy({ "src/assets": "assets" });
   config.addPassthroughCopy({ "src/wp-content/uploads": "wp-content/uploads" });
   config.addPassthroughCopy({

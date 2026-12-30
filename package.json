@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
+    "build:pages": "eleventy --pathprefix=/warumichhierbin/ --output=docs",
     "start": "eleventy --serve",
     "test:a11y": "npm run build && playwright test"
   },

@@ -17,9 +17,17 @@ activation of the trailer and scans the expanded trailer descriptions.
 The test uses a substitute for the YouTube iframe; it does not certify the live
 player, automatic captions, or PDF downloads.
 
-Deploy `_site/` at the root of a static host. Eleventy builds from local files;
-the published pages use local fonts, CSS and images. Only the film pages load
-the Lite YouTube Embed script, served locally.
+## GitHub Pages
+
+The site is published at <https://fgeierst.github.io/warumichhierbin/> from
+`main` → `/docs` using GitHub Pages’ **Deploy from a branch** setting. To publish
+an update, run `npm run build:pages`, commit the source and generated `docs/`
+changes, then push to `main`. Remove any stale generated files when deleting or
+renaming source files, and keep `docs/.nojekyll` so Pages skips Jekyll.
+
+The Pages build prefixes local URLs with `/warumichhierbin/`. The regular build
+still targets the root of a static host. The published pages use local fonts,
+CSS and images. Only the film pages load the Lite YouTube Embed script, served locally.
 
 | Page | Source file | Wayback capture |
 | --- | --- | --- |

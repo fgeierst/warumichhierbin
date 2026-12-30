@@ -1,0 +1,329 @@
+/* Adapted from Florian Geierstanger's original Warum ich hier bin theme. */
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("fonts/red-hat-text-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("fonts/red-hat-text-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.screen-reader-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --------- css variables   */
+
+:root {
+  --color-primary: #08c8cb;
+  --color-primary-text: #007579;
+  --font-copy: "Red Hat Text", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --color-ink: #172b2b;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-copy);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px dotted var(--color-primary-text);
+}
+
+a:hover {
+  border-bottom-style: solid;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+h2 {
+  text-align: center;
+  font-size: 110%;
+  margin-top: 3em;
+  margin-bottom: 2.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.entry-content {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1200px) 1fr;
+  overflow-wrap: anywhere;
+}
+
+.entry-content > * {
+  grid-column: 2 / -2;
+  padding: 1em 1rem 0;
+}
+
+/* ---------  lead  */
+
+.lead::first-letter {
+  float: left;
+  font-size: 3em;
+  line-height: 0.8;
+  font-weight: 100;
+  margin: 0.05em 0.1em 0 0;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--color-primary-text);
+}
+
+@media (min-width: 800px) {
+  .lead {
+    font-size: 140%;
+    line-height: 1.6;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1200px) {
+  .lead {
+    font-size: 160%;
+    line-height: 1.7;
+  }
+
+  .lead::first-letter {
+    font-size: 5em;
+  }
+}
+
+ul.credits,
+ul.credits ul {
+  list-style: none;
+  display: inline;
+}
+
+ul.credits ul {
+  padding-inline-start: 0;
+}
+
+ul.credits li {
+  display: inline;
+  margin-inline-end: 0.7em;
+}
+
+ul.credits strong {
+  text-transform: uppercase;
+  font-size: 87.5%;
+  letter-spacing: 0.15em;
+  color: var(--color-primary-text);
+}
+
+/* ---------  speech bubble  */
+
+.quote-bubble > p {
+  padding: 1em;
+  position: relative;
+  border: 3px solid var(--color-primary);
+}
+
+@media (min-width: 800px) {
+  .quote-bubble > p {
+    font-size: 130%;
+  }
+}
+
+.quote-bubble > p::after {
+  content: url("data:image/svg+xml; utf8, <svg width='36' height='35' viewBox='0 0 36 35' fill='white' xmlns='http://www.w3.org/2000/svg'><path d='M3.00684 1.49023H33.0068' stroke='white' stroke-width='4'/><path d='M1.56152 1.49023L8.42899 31.4902L35.176 1.49023' stroke='%2308C8CB' stroke-width='3'/></svg>");
+  position: absolute;
+  inset-block-end: -42px;
+  inset-inline-start: 23%;
+}
+
+@media (min-width: 800px) {
+  .quote-bubble > p::after {
+    inset-block-end: -44px;
+  }
+}
+
+.quote-bubble > cite {
+  margin-top: 39px;
+  display: block;
+  padding-inline-start: calc(23% - 3em);
+  color: var(--color-primary-text);
+  font-weight: bold;
+  font-style: normal;
+}
+
+.press-quotes {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.press-quotes .quote-bubble {
+  margin: 0;
+}
+
+@media (min-width: 800px) {
+  .press-quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wp-block-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Layout formerly provided by WordPress block styles. */
+.wp-block-columns,
+.wp-block-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2em;
+}
+
+.wp-block-column {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.wp-block-image {
+  margin: 0;
+}
+
+.wp-block-gallery {
+  justify-content: center;
+  margin: 1em 0;
+}
+
+.wp-block-gallery > figure {
+  flex: 0 1 220px;
+}
+
+.story .wp-block-image {
+  text-align: center;
+}
+
+@media (min-width: 800px) {
+  .wp-block-columns {
+    flex-wrap: nowrap;
+  }
+
+  .wp-block-column {
+    flex: 1 1 0;
+  }
+
+  .story .wp-block-image {
+    text-align: inherit;
+  }
+
+  .story:not(.flipped) > :first-child {
+    text-align: end;
+  }
+
+  .story > :nth-child(2) {
+    flex-grow: 4;
+  }
+
+  .story.flipped {
+    flex-direction: row-reverse;
+  }
+}
+
+.entry-title {
+  font-size: 2.25em;
+  line-height: 1.2;
+  margin-block: 0.5em;
+  padding-block-start: 0;
+}
+
+.page-header {
+  padding: 1rem 1rem 0;
+}
+
+.entry-content > .videoplayer--fullwidth {
+  grid-column: 1 / -1;
+  padding: 0;
+  background: var(--color-primary);
+}
+
+.videoplayer--fullwidth lite-youtube {
+  max-width: none;
+}
+
+.videoplayer--fullwidth lite-youtube::before {
+  content: none;
+}
+
+.videoplayer--fullwidth .lyt-playbtn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 8px var(--color-ink);
+}
+
+.trailer-description summary {
+  min-block-size: 24px;
+  cursor: pointer;
+}
+
+.trailer-description li + li {
+  margin-block-start: 0.5em;
+}
+
+.legal-heading {
+  font-size: 1.17em;
+  margin-block: 1em;
+  text-align: start;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.spacer {
+  height: 20px;
+}
+
+#sidebar {
+  margin-block-start: 2em;
+  padding: 2em 2em 4em;
+  background: var(--color-primary);
+  color: var(--color-ink);
+}
+
+#sidebar ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#sidebar a {
+  display: inline-block;
+  padding-block: 0.25em;
+  border-color: currentColor;
+}
