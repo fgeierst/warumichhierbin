@@ -1,8 +1,18 @@
-/*
-Theme Name: Warum ich hier bin Theme
-Author: Florian Geierstanger
-Description: based on https://github.com/tidythemes/blankslate
-*/
+/* Adapted from Florian Geierstanger's original Warum ich hier bin theme. */
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("fonts/red-hat-text-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("fonts/red-hat-text-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 html,
 body,
@@ -235,7 +245,6 @@ section {
   --color-primary-text: #00a9ac;
   --color-secondary: #fcee21;
   --font-copy: "Red Hat Text", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  /* --font-title:  */
   --gap: 1em;
 }
 
@@ -316,43 +325,6 @@ body {
 .entry-content > * {
   grid-column: 2 / -2;
   padding: 1em 1em 0 1em;
-}
-
-.entry-content > .videoplayer--fullwidth {
-  background-color: var(--color-primary);
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr minmax(auto, 1300px) 1fr;
-}
-
-@media (min-width: 800px) {
-  .entry-content > .videoplayer--fullwidth > iframe {
-    padding: 1em;
-    grid-column: 2 / -2;
-  }
-}
-
-/* --------- components  */
-
-/* ------------------ video player  755x424 */
-/*  add wordpress blocks classes:  wp-embed-aspect-16-9 wp-has-aspect-ratio  */
-.videoplayer iframe {
-  width: 900px;
-  height: 505px;
-  max-width: 100%;
-  max-height: calc((100vw - 40px) / (16 / 9));
-}
-
-/* ---------  hide h1 on frontpage  */
-.frontpage_title,
-.home h1.entry-title {
-  display: none;
-}
-
-/* ---------  CTA buttons  */
-
-.button--cta > a {
-  font-size: 1.8em;
 }
 
 /* ---------  lead  */
@@ -557,7 +529,121 @@ ul.credits strong {
 
 /* fix block images aspect ratio bug */
 
-.wp-block-image img, .wp-block-image svg {
-	max-width:100%;
-	height:auto;
+.wp-block-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Layout formerly provided by WordPress block styles. */
+.wp-block-columns,
+.wp-block-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2em;
+}
+
+.wp-block-column {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.wp-block-image {
+  margin: 0;
+}
+
+.wp-block-gallery {
+  justify-content: center;
+  margin: 1em 0;
+}
+
+.wp-block-gallery > figure {
+  flex: 0 1 220px;
+}
+
+@media (min-width: 800px) {
+  .wp-block-columns {
+    flex-wrap: nowrap;
+  }
+
+  .wp-block-column {
+    flex: 1 1 0;
+  }
+
+  .story.flipped > .wp-block-column:nth-of-type(2) {
+    margin-right: 0;
+  }
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1em 1em 0;
+}
+
+.language-link {
+  margin-inline-start: auto;
+}
+
+.entry-content {
+  overflow-wrap: anywhere;
+}
+
+.entry-title {
+  line-height: 1.2;
+  margin-block: 0.5em;
+}
+
+.entry-content > .trailer {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1.5em 1em;
+  text-align: center;
+  background: var(--color-primary);
+}
+
+.wp-block-button__link,
+.trailer a {
+  display: inline-block;
+  padding: 0.5em 1.25em;
+  border: 2px solid currentColor;
+  border-radius: 2em;
+}
+
+.wp-block-button__link:hover,
+.trailer a:hover {
+  border-color: currentColor;
+  text-decoration: underline;
+}
+
+.wp-block-buttons {
+  text-align: center;
+}
+
+.entry-content > .has-background {
+  margin-inline: 1em;
+  padding: 1em;
+  background: var(--color-secondary);
+}
+
+.spacer {
+  height: 20px;
+}
+
+#sidebar {
+  color: #111;
+  margin-top: 2em;
+}
+
+#sidebar nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+}
+
+#sidebar a {
+  border-bottom-color: currentColor;
 }

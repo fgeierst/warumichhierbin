@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }}{% if title != "Warum ich hier bin" %} | Warum ich hier bin{% endif %}</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  {% if alternateUrl %}
+  <link rel="alternate" hreflang="{{ alternateLang }}" href="{{ alternateUrl }}">
+  {% endif %}
+</head>
+<body class="wrapper">
+  <header class="site-header">
+    {% if page.url != "/" %}<a href="/" lang="de">Warum ich hier bin</a>{% endif %}
+    {% if alternateUrl %}<a class="language-link" href="{{ alternateUrl }}" lang="{{ alternateLang }}" hreflang="{{ alternateLang }}">{{ alternateLabel }}</a>{% endif %}
+  </header>
+  <main class="entry-content">
+    <h1 class="entry-title">{{ title | escape }}</h1>
+    {{ content | safe }}
+  </main>
+  <footer id="sidebar">
+    <nav aria-label="{% if lang == 'en' %}Legal information{% else %}Rechtliche Informationen{% endif %}">
+      <a href="/impressum/" lang="de"{% if page.url == '/impressum/' %} aria-current="page"{% endif %}>Impressum</a>
+      <a href="/datenschutz/" lang="de" rel="privacy-policy"{% if page.url == '/datenschutz/' %} aria-current="page"{% endif %}>Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
